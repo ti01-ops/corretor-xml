@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: corretor-xml
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:8080"
+    autoDeploy: true
+    envVars:
+      - key: MAX_FILE_MB
+        value: "50"
+      - key: AUTH_ENABLED
+        value: "true"
+      - key: AUTH_USERNAME
+        value: "admin"
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: STORAGE_PROVIDER
+        value: "s3"
+      - key: S3_BUCKET
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        value: "sa-east-1"
